@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Couple Truth Dare Game</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#ff416c,#ff4b2b);
+color:white;
+text-align:center;
+padding:40px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+margin:8px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+.truth{background:white;color:#ff416c;}
+.dare{background:black;color:white;}
+.spin{background:gold;color:black;}
+
+#wheel{
+margin:30px auto;
+width:200px;
+height:200px;
+border-radius:50%;
+border:8px solid white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+background:conic-gradient(#ff4d6d 0% 50%,#222 50% 100%);
+transition:transform 3s;
+}
+
+#result{
+margin-top:30px;
+font-size:24px;
+background:rgba(0,0,0,0.3);
+padding:15px;
+border-radius:10px;
+width:60%;
+margin:auto;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🔥 Truth Dare Spin Game 🔥</h1>
+
+<div id="wheel">🎡</div>
+
+<button class="truth" onclick="getTruth()">Truth</button>
+<button class="dare" onclick="getDare()">Dare</button>
+<button class="spin" onclick="spinWheel()">Spin</button>
+
+<div id="result">Start the game 😏</div>
+
+<script>
+
+let truths=[
+
+"What is your favorite place for me to kiss you?",
+"When do you find me most attractive?",
+"What romantic thing should we try together?",
+"What is your favorite memory with me?",
+"What do you love most about me?",
+"What was your first impression of me?"
+
+];
+
+let dares=[
+
+"Give me a slow romantic kiss",
+"Kiss me three times anywhere you choose",
+"Whisper something romantic in my ear",
+"Give me a 30 second hug",
+"Slow dance with me for one minute",
+"Send me a flirty message right now"
+
+];
+
+function getTruth(){
+
+let random=Math.floor(Math.random()*truths.length);
+
+document.getElementById("result").innerText="❤️ TRUTH: "+truths[random];
+
+}
+
+function getDare(){
+
+let random=Math.floor(Math.random()*dares.length);
+
+document.getElementById("result").innerText="🔥 DARE: "+dares[random];
+
+}
+
+function spinWheel(){
+
+let wheel=document.getElementById("wheel");
+
+let spin=Math.floor(3600+Math.random()*360);
+
+wheel.style.transform="rotate("+spin+"deg)";
+
+setTimeout(()=>{
+
+let r=Math.random();
+
+if(r<0.5){
+getTruth();
+}else{
+getDare();
+}
+
+},3000);
+
+}
+
+</script>
+
+</body>
+</html>
